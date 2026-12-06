@@ -1,0 +1,308 @@
+/* css/base.css
+   Estilos base de TODO el sitio AlgoritmoEat (versión HTML).
+   Aquí viven:
+   1. La paleta de colores y tipografías (variables CSS).
+   2. El reset global.
+   3. El pie de página.
+   4. Las animaciones reutilizables (aparecer al hacer scroll, flotar, etc.).
+   5. Utilidades pequeñas que se usan en varias páginas.
+
+   Dispositivos proyectados (puntos de quiebre usados en todo el sitio):
+   - Escritorio: más de 900px  (contenido hasta 1280px de ancho)
+   - Tablet:     entre 601px y 900px
+   - Celular:    600px o menos (diseñado desde 360px) */
+
+/* ---------- 1. Paleta y tipografía ---------- */
+:root {
+  --ink: #1F2A24;        /* texto principal: casi negro verdoso */
+  --forest: #1F3D2E;     /* verde bosque: marca, fondos fuertes */
+  --leaf: #5B9A3B;       /* verde hoja: botones de acción */
+  --tomato: #E0533D;     /* tomate: acentos, etiquetas, alertas */
+  --amber: #F2B544;      /* ámbar: subrayados, números, detalles */
+  --cream: #F7F5EF;      /* crema: fondos de sección suaves */
+  --cream-2: #FBF3E4;    /* crema cálida: cajas destacadas */
+  --line: #E6E3DA;       /* líneas y bordes suaves */
+  --muted: #6B736E;      /* texto secundario */
+
+  --font-title: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --shadow-card: 0 10px 30px rgba(31, 61, 46, 0.10);
+  --shadow-hero: 0 30px 60px rgba(31, 61, 46, 0.25);
+}
+
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  line-height: 1.15;
+}
+
+/* Enlace oculto para saltar al contenido (accesibilidad con teclado) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--forest);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: var(--radius-s);
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 8px;
+}
+
+/* Contorno visible al navegar con teclado */
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Pie de página ---------- */
+.footer {
+  background: var(--forest);
+  color: #fff;
+  padding: 56px 40px 28px;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.footer-brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.footer-lema {
+  opacity: 0.7;
+  font-size: 14px;
+  max-width: 300px;
+  margin: 14px 0 0;
+}
+
+.footer h5 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 14px;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.footer ul a {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.footer ul a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* ---------- 4. Animaciones reutilizables ---------- */
+
+/* Aparecer subiendo: se usa en el hero al cargar la página */
+@keyframes aparecer-subiendo {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Flotar suavemente: imagen principal del hero */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-12px) rotate(1deg); }
+}
+
+/* Girar lento: formas decorativas */
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Latido: insignias "nuevo", "más elegido" */
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+/* Aparecer con rebote: modales y confirmaciones */
+@keyframes pop {
+  0%   { opacity: 0; transform: scale(0.85); }
+  70%  { opacity: 1; transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Trazo del check de éxito */
+@keyframes trazar {
+  to { stroke-dashoffset: 0; }
+}
+
+.anim-entrada {
+  animation: aparecer-subiendo 0.7s ease-out both;
+}
+.anim-entrada.d1 { animation-delay: 0.1s; }
+.anim-entrada.d2 { animation-delay: 0.2s; }
+.anim-entrada.d3 { animation-delay: 0.3s; }
+.anim-entrada.d4 { animation-delay: 0.4s; }
+.anim-entrada.d5 { animation-delay: 0.5s; }
+
+/* Elementos que aparecen al hacer scroll.
+   js/main.js les agrega la clase "visible" cuando entran en pantalla. */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeta a quien pidió "reducir movimiento" en su sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 5. Utilidades ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tomato);
+  margin-bottom: 12px;
+}
+
+.contenedor {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--cream);
+  font-size: 13px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 0 20px;
+  }
+  .footer {
+    padding: 44px 20px 24px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}

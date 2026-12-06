@@ -1,0 +1,244 @@
+/* css/about.css
+   Página "Nosotros" (nosotros.html): mensaje de marca, banda con
+   imagen de la cocina, 3 valores clave y línea de tiempo del proceso. */
+
+.about-hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 70px 40px 40px;
+  text-align: center;
+}
+
+.about-hero h1 {
+  font-size: clamp(32px, 4.5vw, 46px);
+  margin: 0 0 16px;
+}
+
+.about-hero p {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Banda con foto de fondo y datos encima */
+.about-banda {
+  position: relative;
+  max-width: 1200px;
+  margin: 20px auto 80px;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.about-banda img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 6s ease-out;
+}
+
+.about-banda.visible img {
+  transform: scale(1);
+}
+
+/* Degradado oscuro para que el texto se lea sobre la foto */
+.about-banda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 61, 46, 0.92), rgba(31, 61, 46, 0.1) 65%);
+}
+
+.about-datos {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 36px 40px;
+  color: #fff;
+}
+
+.about-datos strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 38px;
+  color: var(--amber);
+}
+
+.about-datos span {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.about-valores-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px 90px;
+}
+
+.about-valores-wrap > h2,
+.about-proceso > h2 {
+  text-align: center;
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 0 0 36px;
+}
+
+.about-valores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.valor-card {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--cream);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.valor-card:hover {
+  transform: translateY(-5px);
+  background: var(--cream-2);
+}
+
+.valor-icono {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.valor-card h3 {
+  margin: 0 0 8px;
+  color: var(--forest);
+}
+
+.valor-card p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Línea de tiempo del proceso */
+.about-proceso {
+  background: var(--forest);
+  color: #fff;
+  padding: 90px 40px;
+}
+
+.about-proceso > h2 {
+  color: #fff;
+}
+
+.proceso-linea {
+  list-style: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+  counter-reset: paso;
+}
+
+/* Línea punteada que une los pasos */
+.proceso-linea::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 12%;
+  right: 12%;
+  border-top: 2px dashed rgba(242, 181, 68, 0.5);
+}
+
+.proceso-linea li {
+  position: relative;
+  text-align: center;
+  counter-increment: paso;
+}
+
+.proceso-linea li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--forest);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  position: relative;
+}
+
+.proceso-linea h3 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.proceso-linea p {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .about-banda {
+    margin: 10px 20px 70px;
+  }
+  .proceso-linea {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+  .proceso-linea::before {
+    display: none;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .about-hero {
+    padding: 44px 20px 24px;
+  }
+  .about-valores-wrap,
+  .about-proceso {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .about-valores {
+    grid-template-columns: 1fr;
+  }
+  .about-datos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 28px 24px;
+  }
+  .about-banda {
+    min-height: 460px;
+  }
+  .about-datos strong {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .proceso-linea {
+    grid-template-columns: 1fr;
+  }
+}

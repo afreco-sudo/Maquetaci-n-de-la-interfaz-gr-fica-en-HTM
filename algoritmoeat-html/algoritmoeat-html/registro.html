@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea tu cuenta en AlgoritmoEat y arma tu perfil alimenticio.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Crear cuenta | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login">Iniciar sesión</a>
+        <a href="registro.html" class="nav-signup" aria-current="page">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="auth-wrap invertido">
+    <div class="auth-visual">
+      <img src="img/img9.jpg" alt="" class="auth-img">
+      <div class="auth-cita anim-entrada d2">
+        <p>Tu primera semana, lista en menos de 2 minutos.</p>
+        <span>Cuenta → Perfil alimenticio → Plan</span>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card anim-entrada">
+        <!-- Paso 1 de 3 del alta -->
+        <div class="auth-pasos" aria-label="Paso 1 de 3">
+          <span class="hecho"></span><span></span><span></span>
+        </div>
+
+        <h1>Crear cuenta</h1>
+        <p>Arma tu perfil alimenticio y elige tu primer plan.</p>
+
+        <form data-auth data-siguiente="perfil.html" novalidate>
+          <div class="auth-field">
+            <label for="reg-nombre">Nombre</label>
+            <input type="text" id="reg-nombre" name="nombre" placeholder="Tu nombre" autocomplete="given-name" required data-minimo="2">
+            <div class="auth-error" role="alert"></div>
+          </div>
+
+          <div class="auth-field">
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+            <div class="auth-error" role="alert"></div>
+          </div>
+
+          <div class="auth-field">
+            <label for="reg-password">Contraseña</label>
+            <div class="auth-input">
+              <input type="password" id="reg-password" name="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required data-minimo="8">
+              <button type="button" class="auth-ver" aria-label="Mostrar contraseña">Ver</button>
+            </div>
+            <div class="auth-fuerza" data-nivel="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="auth-fuerza-texto" aria-live="polite">Escribe una contraseña</div>
+            <div class="auth-error" role="alert"></div>
+          </div>
+
+          <div class="auth-fila auth-fila-bloque">
+            <label class="auth-check">
+              <input type="checkbox" id="reg-terminos" name="terminos">
+              <span>Acepto los <a href="#">términos y condiciones</a> y la política de tratamiento de datos.</span>
+            </label>
+            <p class="aviso-terminos" role="alert" hidden>Debes aceptar los términos para continuar.</p>
+          </div>
+
+          <button type="submit" class="boton boton-solido">Crear cuenta</button>
+        </form>
+
+        <div class="auth-switch">
+          ¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+/* css/pago.css
+   Pago del plan (pago.html): datos de entrega, método de pago con
+   tarjeta animada (gira al escribir el CVV), resumen con cupón y
+   ventana de confirmación.
+   Escritorio: formulario + resumen fijo a la derecha.
+   Celular: el resumen pasa arriba del botón final. */
+
+.pago-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.pago-form {
+  display: grid;
+  gap: 20px;
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo.ancho {
+  grid-column: 1 / -1;
+}
+
+.campo label,
+.campo-titulo {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  border: 1.5px solid #ddd;
+  background: #fff;
+  font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 4px rgba(31, 61, 46, 0.1);
+}
+
+.campo input:user-invalid,
+.campo select:user-invalid {
+  border-color: var(--tomato);
+}
+
+/* Franjas de entrega (radios con forma de botón) */
+.franjas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.franja {
+  position: relative;
+}
+
+.franja input {
+  position: absolute;
+  opacity: 0;
+}
+
+.franja label {
+  display: block;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-m);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.franja label small {
+  display: block;
+  color: var(--muted);
+}
+
+.franja input:checked + label {
+  border-color: var(--leaf);
+  background: #F3F9EE;
+}
+
+.franja input:focus-visible + label {
+  outline: 3px solid var(--amber);
+}
+
+/* ---------- Pestañas de método de pago ---------- */
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.metodo {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius-m);
+  padding: 12px 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+
+.metodo span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.metodo[aria-selected="true"] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+
+.metodo-panel[hidden] {
+  display: none;
+}
+
+.metodo-panel {
+  animation: aparecer-subiendo 0.35s ease-out;
+}
+
+/* ---------- Tarjeta animada ---------- */
+.tarjeta-escena {
+  perspective: 1000px;
+  max-width: 340px;
+  margin: 0 auto 22px;
+}
+
+.tarjeta {
+  position: relative;
+  aspect-ratio: 1.586;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.tarjeta.girada {
+  transform: rotateY(180deg);
+}
+
+.tarjeta-cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(135deg, var(--forest), #2F6B4C 60%, var(--leaf));
+  box-shadow: 0 18px 30px rgba(31, 61, 46, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Brillos decorativos de la tarjeta */
+.tarjeta-cara::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(242, 181, 68, 0.18);
+  right: -70px;
+  top: -90px;
+}
+
+.tarjeta-reverso {
+  transform: rotateY(180deg);
+  padding: 20px 0;
+  justify-content: flex-start;
+}
+
+.tarjeta-banda {
+  height: 40px;
+  background: #111;
+  margin-top: 4px;
+}
+
+.tarjeta-cvv {
+  margin: 16px 20px 0;
+  background: #fff;
+  color: var(--ink);
+  text-align: right;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+.tarjeta-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.tarjeta-chip {
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #F7D88B, #C9A24A);
+}
+
+.tarjeta-marca {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.tarjeta-numero {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  position: relative;
+}
+
+.tarjeta-fila small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+.tarjeta-fila span {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* PSE y Nequi */
+.metodo-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--cream);
+  border-radius: var(--radius-m);
+  padding: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.metodo-info span {
+  font-size: 28px;
+}
+
+.tipo-persona {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.tipo-persona label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 400;
+}
+
+.tipo-persona input {
+  accent-color: var(--leaf);
+}
+
+/* ---------- Resumen ---------- */
+.pago-resumen {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 16px;
+}
+
+.resumen-plan {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resumen-plan img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  background: var(--cream-2);
+  border-radius: var(--radius-m);
+  padding: 4px;
+}
+
+.resumen-plan strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 18px;
+}
+
+.resumen-plan small {
+  color: var(--muted);
+}
+
+.resumen-plan a {
+  font-size: 13px;
+  color: var(--tomato);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cupon {
+  display: flex;
+  gap: 8px;
+}
+
+.cupon input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 100px;
+  border: 1.5px dashed var(--line);
+  text-transform: uppercase;
+}
+
+.cupon input::placeholder {
+  text-transform: none;
+}
+
+.cupon-msg {
+  font-size: 12px;
+  margin: -8px 0 0;
+  min-height: 16px;
+}
+
+.cupon-msg.ok { color: var(--leaf); }
+.cupon-msg.mal { color: var(--tomato); }
+
+.totales {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totales .descuento {
+  color: var(--leaf);
+  animation: aparecer-subiendo 0.3s ease-out;
+}
+
+.totales .descuento[hidden] {
+  display: none;
+}
+
+.totales .total {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.seguro {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Ventana de confirmación ---------- */
+.modal {
+  border: none;
+  border-radius: 24px;
+  padding: 36px 30px;
+  max-width: 420px;
+  width: calc(100% - 32px);
+  text-align: center;
+}
+
+.modal[open] {
+  animation: pop 0.45s ease-out;
+}
+
+.modal::backdrop {
+  background: rgba(31, 61, 46, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.modal h2 {
+  font-size: 26px;
+  margin: 14px 0 8px;
+}
+
+.modal p {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.check-exito {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto;
+}
+
+.check-exito circle {
+  fill: #E2EFD9;
+}
+
+.check-exito path {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+}
+
+.modal[open] .check-exito path {
+  animation: trazar 0.5s 0.3s ease-out forwards;
+}
+
+/* Confeti simple que cae detrás del mensaje */
+.confeti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.confeti i {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: caer 1.8s ease-in forwards;
+}
+
+@keyframes caer {
+  to { transform: translateY(520px) rotate(540deg); opacity: 0; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  .pago-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pago-resumen {
+    position: static;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 560px) {
+  .campos {
+    grid-template-columns: 1fr;
+  }
+  .franjas {
+    grid-template-columns: 1fr;
+  }
+  .tarjeta-numero {
+    font-size: 16px;
+  }
+}

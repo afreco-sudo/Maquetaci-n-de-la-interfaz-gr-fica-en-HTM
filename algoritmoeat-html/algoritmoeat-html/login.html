@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inicia sesión en AlgoritmoEat para ver tu menú de la semana.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Iniciar sesión | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login" aria-current="page">Iniciar sesión</a>
+        <a href="registro.html" class="nav-signup">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="auth-wrap">
+    <!-- Imagen decorativa con frase -->
+    <div class="auth-visual">
+      <img src="img/img5.jpg" alt="" class="auth-img">
+      <div class="auth-cita anim-entrada d2">
+        <p>"Ya no pienso qué cocinar. Abro mi semana y listo."</p>
+        <span>— Laura, suscriptora del plan semanal</span>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card anim-entrada">
+        <h1>Iniciar sesión</h1>
+        <p>Entra a tu cuenta para ver tu próxima entrega.</p>
+
+        <!-- novalidate: la validación la hace js/auth.js con mensajes propios -->
+        <form data-auth data-siguiente="mi-semana.html" novalidate>
+          <div class="auth-field">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+            <div class="auth-error" role="alert"></div>
+          </div>
+
+          <div class="auth-field">
+            <label for="login-password">Contraseña</label>
+            <div class="auth-input">
+              <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required data-minimo="6">
+              <button type="button" class="auth-ver" aria-label="Mostrar contraseña">Ver</button>
+            </div>
+            <div class="auth-error" role="alert"></div>
+          </div>
+
+          <div class="auth-fila">
+            <label class="auth-check"><input type="checkbox" name="recordar"> Recordarme</label>
+            <a href="#" class="auth-forgot">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="boton boton-solido">Entrar</button>
+        </form>
+
+        <div class="auth-switch">
+          ¿No tienes cuenta? <a href="registro.html">Crear una</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

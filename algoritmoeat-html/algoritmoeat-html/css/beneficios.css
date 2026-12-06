@@ -1,0 +1,80 @@
+/* css/beneficios.css
+   Cuadrícula de 6 beneficios con ícono (index.html).
+   3 columnas en escritorio, 2 en tablet y 1 en celular. */
+
+.beneficios {
+  padding: 90px 40px;
+}
+
+.beneficios-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.beneficios-inner > h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  text-align: center;
+  margin: 0 0 56px;
+}
+
+.beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.beneficio {
+  padding: 26px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+
+.beneficio:hover {
+  border-color: var(--leaf);
+  background: #FAFCF8;
+  transform: translateY(-4px);
+}
+
+.beneficio-icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: var(--cream);
+  margin-bottom: 16px;
+  transition: transform 0.3s;
+}
+
+.beneficio:hover .beneficio-icono {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.beneficio h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.beneficio p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .beneficios-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .beneficios {
+    padding: 70px 20px;
+  }
+  .beneficios-grid {
+    grid-template-columns: 1fr;
+  }
+}

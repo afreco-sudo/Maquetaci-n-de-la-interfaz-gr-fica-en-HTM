@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tu menú de la semana y tu lista de compras en AlgoritmoEat.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Mi semana | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/mi-semana.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Navegación de la app (persona con sesión iniciada) -->
+  <header class="nav nav-app">
+    <a href="mi-semana.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Aplicación">
+        <a href="mi-semana.html" aria-current="page">Mi semana</a>
+        <a href="perfil.html">Mi perfil</a>
+        <a href="planes.html">Planes</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-usuario">
+          <span class="nav-avatar" data-inicial aria-hidden="true">A</span>
+          <span data-nombre>Andrés</span>
+        </div>
+        <a href="index.html" class="nav-login">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="app-main">
+    <div class="app-encabezado anim-entrada">
+      <div>
+        <h1>Hola, <span data-nombre>Andrés</span> 👋</h1>
+        <p>Esta es tu semana del 7 al 13 de diciembre.</p>
+      </div>
+      <!-- js/mi-semana.js pinta aquí las alergias del perfil -->
+      <div class="restricciones"></div>
+    </div>
+
+    <!-- Resumen -->
+    <section class="resumen anim-entrada d1" aria-label="Resumen de la semana">
+      <div class="resumen-card entrega">
+        <small>Próxima entrega</small>
+        <strong>Lunes 7 dic · 7–9 a. m.</strong>
+      </div>
+      <div class="resumen-card">
+        <small>Tu plan</small>
+        <strong data-plan>Semanal</strong>
+      </div>
+      <div class="resumen-card">
+        <small>Promedio diario</small>
+        <strong><span data-kcal-promedio>0</span> kcal</strong>
+      </div>
+      <div class="resumen-card">
+        <small>Platos nuevos</small>
+        <strong>5 esta semana</strong>
+      </div>
+    </section>
+
+    <div class="semana-grid">
+      <!-- Menú de la semana -->
+      <section class="menu-dias anim-entrada d2" aria-label="Menú de la semana">
+        <div class="dias" role="tablist" aria-label="Días de la semana"></div>
+
+        <div class="dia-titulo">
+          <h2>Lunes</h2>
+          <span></span>
+        </div>
+
+        <div class="comidas" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <!-- Lista de compras -->
+      <aside class="panel compras anim-entrada d3" aria-labelledby="titulo-compras">
+        <div class="compras-cabecera">
+          <h2 id="titulo-compras">🛒 Lista de compras</h2>
+          <div class="personas" aria-label="Número de personas">
+            <button type="button" data-cambio="-1" aria-label="Menos personas">−</button>
+            <output aria-live="polite">1</output>
+            <button type="button" data-cambio="1" aria-label="Más personas">+</button>
+          </div>
+        </div>
+        <p class="panel-sub">Ingredientes de los 21 platos de tu semana.</p>
+
+        <div class="barra" aria-hidden="true"><div></div></div>
+        <div class="barra-texto" aria-live="polite"></div>
+
+        <div class="compras-lista"></div>
+
+        <div class="compras-acciones">
+          <button type="button" class="boton boton-borde boton-chico" data-reiniciar>Reiniciar</button>
+          <button type="button" class="boton boton-solido boton-chico" data-imprimir>Imprimir</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/mi-semana.js"></script>
+</body>
+</html>

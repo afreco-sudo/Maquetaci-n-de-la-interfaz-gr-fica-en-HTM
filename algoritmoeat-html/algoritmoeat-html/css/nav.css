@@ -1,0 +1,262 @@
+/* css/nav.css
+   Barra de navegación superior. Hay dos variantes:
+   - Pública (index, planes, nosotros, login, registro): links + botones de sesión.
+   - De la app (perfil, mi-semana, plato, pago): clase extra "nav-app",
+     muestra el menú de la persona que ya inició sesión.
+
+   Escritorio: todo en una fila.
+   Tablet y celular (≤ 760px): aparece el botón hamburguesa y los links
+   se despliegan hacia abajo como un panel (lo controla js/main.js). */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 40px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eee;
+  transition: box-shadow 0.2s;
+}
+
+/* js/main.js agrega esta clase cuando la persona baja en la página */
+.nav.con-sombra {
+  box-shadow: 0 6px 20px rgba(31, 61, 46, 0.08);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+
+.nav-brand:hover .nav-logo-img {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.nav-logo {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.nav-logo span {
+  color: var(--tomato);
+}
+
+/* Panel que agrupa links + acciones (en celular se vuelve desplegable) */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 24px;
+  margin-left: 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  padding: 4px 0;
+}
+
+/* Subrayado animado al pasar el mouse y en la página actual */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  opacity: 1;
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-login {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.nav-login:hover {
+  opacity: 1;
+}
+
+.nav-signup {
+  background: var(--tomato);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 100px;
+  transition: opacity 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.nav-signup:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Avatar de la persona en la nav de la app */
+.nav-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.nav-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--forest);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-family: var(--font-title);
+}
+
+/* Botón hamburguesa: oculto en escritorio */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  position: absolute;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  margin-left: -10px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.nav-toggle span { top: 50%; margin-top: -1px; }
+.nav-toggle span::before { content: ""; top: -6px; left: 0; margin-left: 0; }
+.nav-toggle span::after  { content: ""; top: 6px;  left: 0; margin-left: 0; }
+
+/* Hamburguesa → X cuando el menú está abierto */
+.nav.abierto .nav-toggle span { background: transparent; }
+.nav.abierto .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+.nav.abierto .nav-toggle span::after  { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Tablet y celular ---------- */
+@media (max-width: 760px) {
+  .nav {
+    padding: 12px 20px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 20px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 20px 30px rgba(31, 61, 46, 0.08);
+    /* cerrado por defecto */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .nav.abierto .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+    font-size: 17px;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-actions {
+    justify-content: space-between;
+  }
+
+  .nav-signup {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+  }
+}

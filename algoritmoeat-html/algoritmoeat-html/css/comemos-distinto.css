@@ -1,0 +1,115 @@
+/* css/comemos-distinto.css
+   Sección editorial "Tu comida debe adaptarse a ti" (index.html).
+   Cada bloque alterna imagen izquierda/derecha en vez de ser
+   3 tarjetas idénticas en fila. */
+
+.comemos-distinto {
+  padding: 100px 40px;
+}
+
+.comemos-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.comemos-inner > h2 {
+  font-size: clamp(26px, 3.5vw, 38px);
+  text-align: center;
+  margin: 0 auto 70px;
+  max-width: 600px;
+}
+
+.comemos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.comemos-bloque {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.comemos-foto {
+  position: relative;
+}
+
+/* Rectángulo de color desplazado detrás de la foto */
+.comemos-foto::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border-radius: var(--radius-l);
+  background: var(--color-bloque, var(--cream));
+  z-index: -1;
+  transition: inset 0.3s;
+}
+
+.comemos-bloque:hover .comemos-foto::before {
+  inset: 10px -10px -10px 10px;
+}
+
+.comemos-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-l);
+}
+
+.comemos-bloque.invertido .comemos-foto {
+  order: 2;
+}
+
+.comemos-bloque.invertido .comemos-foto::before {
+  inset: 18px 18px -18px -18px;
+}
+
+.comemos-etiqueta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--tomato);
+  margin-bottom: 10px;
+}
+
+.comemos-texto h3 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.comemos-texto p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--muted);
+}
+
+.comemos-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Colores de cada bloque */
+.bloque-no-puedo   { --color-bloque: #FBE3DE; }
+.bloque-no-quiero  { --color-bloque: #F1EDE3; }
+.bloque-quiero-mas { --color-bloque: #E2EFD9; }
+
+@media (max-width: 760px) {
+  .comemos-distinto {
+    padding: 70px 20px;
+  }
+  .comemos-bloque {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .comemos-bloque.invertido .comemos-foto {
+    order: initial;
+  }
+  .comemos-foto img {
+    aspect-ratio: 16 / 10;
+  }
+}

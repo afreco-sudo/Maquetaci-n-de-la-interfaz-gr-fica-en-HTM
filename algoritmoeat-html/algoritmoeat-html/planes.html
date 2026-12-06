@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planes de suscripción de AlgoritmoEat: diario, semanal, quincenal y mensual.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Planes | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/planes.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html" aria-current="page">Planes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login">Iniciar sesión</a>
+        <a href="registro.html" class="nav-signup">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="planes-hero">
+      <div class="eyebrow anim-entrada">Planes y precios</div>
+      <h1 class="anim-entrada d1">Elige tu ritmo</h1>
+      <p class="anim-entrada d2">Todos los planes incluyen tu menú personalizado, lista de compras y sustituciones. Cambia o cancela cuando quieras.</p>
+    </section>
+
+    <!-- ========== TARJETAS DE PLANES ========== -->
+    <section class="planes-section" aria-label="Planes disponibles">
+      <div class="planes-grid">
+        <article class="plan-card anim-entrada d1">
+          <div class="plan-icono" aria-hidden="true">☀️</div>
+          <h2>Diario</h2>
+          <p class="plan-detalle">Sin compromiso</p>
+          <div class="plan-precio">$28.000 <small>/ día</small></div>
+          <span class="plan-ahorro"></span>
+          <ul class="plan-lista">
+            <li>3 comidas del día</li>
+            <li>Filtro de alergias</li>
+            <li>Pides solo cuando quieras</li>
+            <li class="no">Lista de compras semanal</li>
+          </ul>
+          <a href="pago.html?plan=diario" class="boton boton-borde">Elegir Diario</a>
+        </article>
+
+        <article class="plan-card destacado anim-entrada d2">
+          <span class="plan-badge">MÁS ELEGIDO</span>
+          <div class="plan-icono" aria-hidden="true">📅</div>
+          <h2>Semanal</h2>
+          <p class="plan-detalle">7 días de menú</p>
+          <div class="plan-precio">$175.000 <small>/ semana</small></div>
+          <span class="plan-ahorro">Ahorras 11% frente al diario</span>
+          <ul class="plan-lista">
+            <li>21 comidas (3 por día)</li>
+            <li>Filtro de alergias y preferencias</li>
+            <li>Lista de compras semanal</li>
+            <li>2 sustituciones por semana</li>
+          </ul>
+          <a href="pago.html?plan=semanal" class="boton boton-tomate">Elegir Semanal</a>
+        </article>
+
+        <article class="plan-card anim-entrada d3">
+          <div class="plan-icono" aria-hidden="true">🗓️</div>
+          <h2>Quincenal</h2>
+          <p class="plan-detalle">14 días de menú</p>
+          <div class="plan-precio">$336.000 <small>/ quincena</small></div>
+          <span class="plan-ahorro">Ahorras 14% frente al diario</span>
+          <ul class="plan-lista">
+            <li>42 comidas (3 por día)</li>
+            <li>Filtro de alergias y preferencias</li>
+            <li>Lista de compras semanal</li>
+            <li>5 sustituciones por quincena</li>
+          </ul>
+          <a href="pago.html?plan=quincenal" class="boton boton-borde">Elegir Quincenal</a>
+        </article>
+
+        <article class="plan-card anim-entrada d4">
+          <div class="plan-icono" aria-hidden="true">🏆</div>
+          <h2>Mensual</h2>
+          <p class="plan-detalle">30 días de menú</p>
+          <div class="plan-precio">$630.000 <small>/ mes</small></div>
+          <span class="plan-ahorro">Ahorras 25% frente al diario</span>
+          <ul class="plan-lista">
+            <li>90 comidas (3 por día)</li>
+            <li>Filtro de alergias y preferencias</li>
+            <li>Lista de compras semanal</li>
+            <li>Sustituciones ilimitadas</li>
+          </ul>
+          <a href="pago.html?plan=mensual" class="boton boton-borde">Elegir Mensual</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== TABLA COMPARATIVA ========== -->
+    <section class="comparativa reveal">
+      <h2>Compara los planes</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Incluye</th>
+              <th scope="col">Diario</th>
+              <th scope="col">Semanal</th>
+              <th scope="col">Quincenal</th>
+              <th scope="col">Mensual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Menú personalizado</td><td>✓</td><td class="col-destacada">✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Filtro de alergias</td><td>✓</td><td class="col-destacada">✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Lista de compras</td><td>–</td><td class="col-destacada">✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Sustituciones</td><td>–</td><td class="col-destacada">2</td><td>5</td><td>Ilimitadas</td></tr>
+            <tr><td>Precio por comida</td><td>$9.333</td><td class="col-destacada">$8.333</td><td>$8.000</td><td>$7.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== PREGUNTAS FRECUENTES ========== -->
+    <section class="faq reveal">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Puedo cambiar de plan después?</summary>
+        <p>Sí. Puedes subir o bajar de plan desde tu perfil y el cambio se aplica en tu siguiente ciclo.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se respetan mis alergias?</summary>
+        <p>Las alergias pasan por el "filtro duro": ningún plato que contenga ese ingrediente entra a tu menú, sin excepciones.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si un plato no me provoca?</summary>
+        <p>Desde "Mi semana" puedes sustituirlo por otra opción compatible con tu perfil, según las sustituciones de tu plan.</p>
+      </details>
+      <details>
+        <summary>¿Puedo cancelar cuando quiera?</summary>
+        <p>Sí, no hay permanencia mínima. Cancelas desde tu cuenta y no se hacen más cobros.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-brand">
+          <img src="img/logo_page.png" alt="" width="40" height="40">
+          algoritmoeat
+        </a>
+        <p class="footer-lema">Comida fresca, calculada para ti.</p>
+      </div>
+      <div>
+        <h5>Producto</h5>
+        <ul>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="mi-semana.html">Mi semana</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Compañía</h5>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="registro.html">Crear cuenta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:hola@algoritmoeat.co">hola@algoritmoeat.co</a></li>
+          <li>Bogotá, Colombia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span data-anio>2026</span> algoritmoeat — comida fresca, calculada para ti</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

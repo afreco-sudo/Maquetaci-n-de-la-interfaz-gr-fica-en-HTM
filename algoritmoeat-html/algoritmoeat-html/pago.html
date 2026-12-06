@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confirma tu plan de AlgoritmoEat y tus datos de entrega.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Pago del plan | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pago.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav nav-app">
+    <a href="mi-semana.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Aplicación">
+        <a href="mi-semana.html">Mi semana</a>
+        <a href="perfil.html">Mi perfil</a>
+        <a href="planes.html" aria-current="page">Planes</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-usuario">
+          <span class="nav-avatar" data-inicial aria-hidden="true">A</span>
+          <span data-nombre>Andrés</span>
+        </div>
+        <a href="index.html" class="nav-login">Salir</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="app-main">
+    <nav class="miga" aria-label="Ruta">
+      <a href="planes.html">Planes</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">Pago</span>
+    </nav>
+
+    <div class="app-encabezado anim-entrada">
+      <div>
+        <h1>Confirma tu suscripción</h1>
+        <p>Un último paso y tu primera semana queda en camino.</p>
+      </div>
+    </div>
+
+    <form id="form-pago" class="pago-grid" novalidate>
+      <div class="pago-form">
+
+        <!-- ===== Entrega ===== -->
+        <section class="panel anim-entrada d1" aria-labelledby="titulo-entrega">
+          <h2 id="titulo-entrega">📍 Datos de entrega</h2>
+          <p class="panel-sub">¿A dónde llevamos tus comidas?</p>
+
+          <div class="campos">
+            <div class="campo ancho">
+              <label for="direccion">Dirección</label>
+              <input type="text" id="direccion" placeholder="Calle 10 # 5-20, apto 301" autocomplete="street-address" required>
+            </div>
+            <div class="campo">
+              <label for="barrio">Barrio</label>
+              <input type="text" id="barrio" placeholder="Tu barrio" required>
+            </div>
+            <div class="campo">
+              <label for="ciudad">Ciudad</label>
+              <select id="ciudad" required>
+                <option value="">Elige tu ciudad</option>
+                <option>Bogotá</option>
+                <option>Soacha</option>
+                <option>Chía</option>
+                <option>Mosquera</option>
+              </select>
+            </div>
+            <div class="campo ancho">
+              <span class="campo-titulo" id="titulo-franja">Franja de entrega</span>
+              <div class="franjas" role="radiogroup" aria-labelledby="titulo-franja">
+                <div class="franja">
+                  <input type="radio" name="franja" id="franja-1" value="manana" checked>
+                  <label for="franja-1">🌅 Mañana<small>7–9 a. m.</small></label>
+                </div>
+                <div class="franja">
+                  <input type="radio" name="franja" id="franja-2" value="medio">
+                  <label for="franja-2">☀️ Mediodía<small>12–2 p. m.</small></label>
+                </div>
+                <div class="franja">
+                  <input type="radio" name="franja" id="franja-3" value="noche">
+                  <label for="franja-3">🌙 Noche<small>6–8 p. m.</small></label>
+                </div>
+              </div>
+            </div>
+            <div class="campo ancho">
+              <label for="indicaciones">Indicaciones para el domiciliario (opcional)</label>
+              <textarea id="indicaciones" placeholder="Ej.: dejar en portería, torre 2"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Método de pago ===== -->
+        <section class="panel anim-entrada d2" aria-labelledby="titulo-metodo">
+          <h2 id="titulo-metodo">💳 Método de pago</h2>
+          <p class="panel-sub">Elige cómo quieres pagar.</p>
+
+          <div class="metodos" role="tablist" aria-label="Método de pago">
+            <button type="button" class="metodo" role="tab" aria-selected="true" data-metodo="tarjeta"><span aria-hidden="true">💳</span>Tarjeta</button>
+            <button type="button" class="metodo" role="tab" aria-selected="false" data-metodo="pse"><span aria-hidden="true">🏦</span>PSE</button>
+            <button type="button" class="metodo" role="tab" aria-selected="false" data-metodo="nequi"><span aria-hidden="true">📱</span>Nequi</button>
+          </div>
+
+          <!-- Tarjeta -->
+          <div class="metodo-panel" data-panel="tarjeta" role="tabpanel">
+            <div class="tarjeta-escena" aria-hidden="true">
+              <div class="tarjeta">
+                <div class="tarjeta-cara">
+                  <div class="tarjeta-fila"><span class="tarjeta-chip"></span><span class="tarjeta-marca"></span></div>
+                  <div class="tarjeta-numero">#### #### #### ####</div>
+                  <div class="tarjeta-fila">
+                    <div><small>Titular</small><span data-tc-nombre>TU NOMBRE</span></div>
+                    <div><small>Vence</small><span data-tc-vence>MM/AA</span></div>
+                  </div>
+                </div>
+                <div class="tarjeta-cara tarjeta-reverso">
+                  <div class="tarjeta-banda"></div>
+                  <div class="tarjeta-cvv">•••</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="campos">
+              <div class="campo ancho">
+                <label for="tc-numero">Número de la tarjeta</label>
+                <input type="text" id="tc-numero" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off" required>
+              </div>
+              <div class="campo ancho">
+                <label for="tc-nombre">Nombre como aparece en la tarjeta</label>
+                <input type="text" id="tc-nombre" placeholder="NOMBRE APELLIDO" autocomplete="off" required>
+              </div>
+              <div class="campo">
+                <label for="tc-vence">Vence</label>
+                <input type="text" id="tc-vence" inputmode="numeric" placeholder="MM/AA" autocomplete="off" required>
+              </div>
+              <div class="campo">
+                <label for="tc-cvv">CVV</label>
+                <input type="password" id="tc-cvv" inputmode="numeric" placeholder="•••" autocomplete="off" required pattern="\d{3,4}">
+              </div>
+            </div>
+          </div>
+
+          <!-- PSE -->
+          <div class="metodo-panel" data-panel="pse" role="tabpanel" hidden>
+            <div class="metodo-info"><span aria-hidden="true">🏦</span>Te llevaremos a la página de tu banco para autorizar el pago.</div>
+            <div class="campos">
+              <div class="campo ancho">
+                <label for="pse-banco">Banco</label>
+                <select id="pse-banco" required>
+                  <option value="">Elige tu banco</option>
+                  <option>Bancolombia</option>
+                  <option>Banco de Bogotá</option>
+                  <option>Davivienda</option>
+                  <option>BBVA</option>
+                  <option>Banco Caja Social</option>
+                </select>
+              </div>
+              <div class="campo ancho">
+                <span class="campo-titulo">Tipo de persona</span>
+                <div class="tipo-persona">
+                  <label><input type="radio" name="persona" value="natural" checked> Natural</label>
+                  <label><input type="radio" name="persona" value="juridica"> Jurídica</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nequi -->
+          <div class="metodo-panel" data-panel="nequi" role="tabpanel" hidden>
+            <div class="metodo-info"><span aria-hidden="true">📱</span>Te enviaremos una notificación a tu app Nequi para aceptar el pago.</div>
+            <div class="campos">
+              <div class="campo ancho">
+                <label for="nequi-celular">Número de celular</label>
+                <input type="tel" id="nequi-celular" inputmode="numeric" placeholder="300 000 0000" required pattern="3\d{9}">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="nota-maqueta">
+          <span aria-hidden="true">ℹ️</span>
+          <span>Esta pantalla es una maqueta del proyecto formativo: no se procesa ningún pago real ni se guardan datos de tarjetas.</span>
+        </div>
+      </div>
+
+      <!-- ===== Resumen ===== -->
+      <aside class="panel pago-resumen anim-entrada d3" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen" class="visually-hidden">Resumen del pedido</h2>
+        <div class="resumen-plan">
+          <img src="img/img3.webp" alt="">
+          <div>
+            <strong data-plan-nombre>Plan Semanal</strong>
+            <small data-plan-detalle>7 días · 21 comidas</small><br>
+            <a href="planes.html">Cambiar plan</a>
+          </div>
+        </div>
+
+        <div class="cupon">
+          <label for="cupon" class="visually-hidden">Cupón de descuento</label>
+          <input type="text" id="cupon" placeholder="Cupón (prueba SENA10)">
+          <button type="button" class="boton boton-borde boton-chico boton-auto" data-aplicar>Aplicar</button>
+        </div>
+        <p class="cupon-msg" aria-live="polite"></p>
+
+        <div class="totales">
+          <div><span>Subtotal</span><span data-subtotal>$0</span></div>
+          <div><span>Domicilio</span><span>Gratis</span></div>
+          <div class="descuento" hidden><span>Descuento</span><span data-descuento>−$0</span></div>
+          <div class="total"><span>Total</span><span data-total>$0</span></div>
+        </div>
+
+        <button type="submit" class="boton boton-tomate" data-pagar>Pagar</button>
+        <p class="seguro">🔒 Pago protegido · Cancela cuando quieras</p>
+      </aside>
+    </form>
+  </main>
+
+  <!-- Ventana de confirmación -->
+  <dialog class="modal" aria-labelledby="titulo-exito">
+    <div class="confeti" aria-hidden="true"></div>
+    <svg class="check-exito" viewBox="0 0 86 86" aria-hidden="true">
+      <circle cx="43" cy="43" r="43"></circle>
+      <path d="M26 44 l12 12 l22 -24"></path>
+    </svg>
+    <h2 id="titulo-exito">¡Pago confirmado!</h2>
+    <p>Tu primera semana ya se está preparando. La recibirás el lunes en la franja que elegiste.</p>
+    <a href="mi-semana.html" class="boton boton-solido">Ver mi semana</a>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/pago.js"></script>
+</body>
+</html>

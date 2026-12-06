@@ -1,0 +1,326 @@
+/* css/perfil.css
+   Perfil alimenticio por pasos (perfil.html):
+   1. Lo que no puedo comer · 2. Mi forma de comer · 3. Lo que quiero más · 4. Plan
+   Escritorio: ilustración a la izquierda y formulario a la derecha.
+   Celular: la ilustración se vuelve una franja pequeña arriba. */
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---------- Ilustración que cambia con cada paso ---------- */
+.perfil-visual {
+  position: sticky;
+  top: 90px;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 520px;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  background: var(--forest);
+}
+
+.perfil-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.6s, transform 1.2s;
+}
+
+.perfil-visual img.activa {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.perfil-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 61, 46, 0.95) 10%, transparent 70%);
+}
+
+.perfil-visual-texto {
+  position: relative;
+  z-index: 1;
+  padding: 30px;
+}
+
+.perfil-visual-texto small {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.perfil-visual-texto p {
+  font-family: var(--font-title);
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 8px 0 0;
+}
+
+/* ---------- Barra de pasos ---------- */
+.stepper {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stepper li {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stepper li::before {
+  content: "";
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  margin-bottom: 8px;
+  background-image: linear-gradient(var(--leaf), var(--leaf));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.5s ease;
+}
+
+.stepper li.hecho::before,
+.stepper li.actual::before {
+  background-size: 100% 100%;
+}
+
+.stepper li.actual {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Cada paso ---------- */
+.paso-perfil {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.paso-perfil[hidden] {
+  display: none;
+}
+
+/* Entrada del paso: desde la derecha al avanzar, desde la izquierda al volver */
+.paso-perfil.entra-adelante { animation: entrar-derecha 0.4s ease-out; }
+.paso-perfil.entra-atras    { animation: entrar-izquierda 0.4s ease-out; }
+
+@keyframes entrar-derecha {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes entrar-izquierda {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.paso-perfil legend {
+  font-family: var(--font-title);
+  font-size: 26px;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.paso-ayuda {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.subtitulo {
+  font-weight: 600;
+  margin: 26px 0 12px;
+}
+
+/* Campo para agregar una alergia que no está en la lista */
+.otra {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.otra input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 100px;
+  border: 1.5px solid var(--line);
+}
+
+.otra input:focus {
+  outline: none;
+  border-color: var(--forest);
+}
+
+/* Tarjetas de opción única (forma de comer y plan) */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.opcion {
+  position: relative;
+}
+
+.opcion input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opcion label {
+  display: block;
+  height: 100%;
+  padding: 16px;
+  border-radius: var(--radius-m);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.opcion label:hover {
+  border-color: var(--forest);
+}
+
+.opcion .opcion-icono {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.opcion strong {
+  display: block;
+}
+
+.opcion small {
+  color: var(--muted);
+}
+
+.opcion input:checked + label {
+  border-color: var(--leaf);
+  background: #F3F9EE;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px rgba(91, 154, 59, 0.15);
+}
+
+.opcion input:focus-visible + label {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* Control deslizante "qué tan aventurero eres" */
+.rango {
+  margin-top: 6px;
+}
+
+.rango input {
+  width: 100%;
+  accent-color: var(--tomato);
+}
+
+.rango-etiquetas {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rango-valor {
+  font-weight: 600;
+  color: var(--tomato);
+}
+
+/* Resumen final */
+.resumen-perfil {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.resumen-fila {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--cream);
+  border-radius: var(--radius-m);
+  font-size: 14px;
+}
+
+.resumen-fila span:first-child {
+  color: var(--muted);
+}
+
+/* Botones Atrás / Siguiente */
+.perfil-botones {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.perfil-botones .boton {
+  width: auto;
+  min-width: 140px;
+}
+
+.perfil-botones [data-atras][hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+  .perfil-visual {
+    position: relative;
+    top: 0;
+    min-height: 180px;
+  }
+  .perfil-visual-texto {
+    padding: 20px;
+  }
+  .perfil-visual-texto p {
+    font-size: 19px;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 560px) {
+  .stepper li {
+    font-size: 0; /* en celular solo se ven las barras */
+  }
+  .paso-perfil legend {
+    font-size: 22px;
+  }
+  .opciones {
+    grid-template-columns: 1fr 1fr;
+  }
+  .resumen-fila {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .perfil-botones .boton {
+    min-width: 0;
+    flex: 1;
+  }
+}

@@ -1,0 +1,265 @@
+/* css/planes.css
+   Página de planes (planes.html): 4 tarjetas de suscripción,
+   tabla comparativa y preguntas frecuentes (acordeón con <details>).
+   Escritorio: 4 columnas · Tablet: 2 · Celular: 1 */
+
+.planes-hero {
+  text-align: center;
+  padding: 70px 40px 30px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.planes-hero h1 {
+  font-size: clamp(32px, 4.5vw, 48px);
+  margin: 0 0 14px;
+}
+
+.planes-hero p {
+  color: var(--muted);
+  font-size: 18px;
+  margin: 0;
+}
+
+.planes-section {
+  padding: 30px 40px 80px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.planes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--forest);
+}
+
+/* Plan destacado (Semanal): borde tomate y fondo crema */
+.plan-card.destacado {
+  border: 2px solid var(--tomato);
+  background: var(--cream-2);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--tomato);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  animation: latido 2s ease-in-out infinite;
+}
+
+.plan-icono {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.plan-card h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.plan-detalle {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0 18px;
+}
+
+.plan-precio {
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.plan-precio small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.plan-ahorro {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--leaf);
+  min-height: 18px;
+}
+
+.plan-lista {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  flex: 1;
+}
+
+.plan-lista li {
+  display: flex;
+  gap: 8px;
+}
+
+.plan-lista li::before {
+  content: "✓";
+  color: var(--leaf);
+  font-weight: 700;
+}
+
+.plan-lista li.no {
+  color: #aaa;
+}
+
+.plan-lista li.no::before {
+  content: "–";
+  color: #ccc;
+}
+
+/* ---------- Tabla comparativa ---------- */
+.comparativa {
+  padding: 0 40px 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.comparativa h2,
+.faq h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  text-align: center;
+  margin: 0 0 30px;
+}
+
+/* La tabla puede deslizarse de lado en pantallas pequeñas */
+.tabla-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+}
+
+.comparativa table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.comparativa th,
+.comparativa td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparativa th:first-child,
+.comparativa td:first-child {
+  text-align: left;
+}
+
+.comparativa thead th {
+  background: var(--forest);
+  color: #fff;
+  font-family: var(--font-title);
+}
+
+.comparativa tbody tr:nth-child(even) {
+  background: var(--cream);
+}
+
+.comparativa .col-destacada {
+  background: rgba(224, 83, 61, 0.07);
+  font-weight: 600;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq {
+  padding: 0 40px 90px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 22px;
+  line-height: 1;
+  color: var(--tomato);
+  transition: transform 0.25s;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  color: var(--muted);
+  margin: 12px 0 0;
+  animation: aparecer-subiendo 0.3s ease-out;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  .planes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 30px;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .planes-hero {
+    padding: 44px 20px 20px;
+  }
+  .planes-section,
+  .comparativa,
+  .faq {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .planes-grid {
+    grid-template-columns: 1fr;
+  }
+}

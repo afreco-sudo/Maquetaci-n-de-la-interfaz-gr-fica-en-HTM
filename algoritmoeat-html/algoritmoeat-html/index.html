@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AlgoritmoEat arma tu menú semanal según lo que puedes comer, lo que quieres comer y lo que nunca volverías a probar.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>AlgoritmoEat | Suscripción de comida fresca</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <!-- Tipografías gratuitas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/menu-semana.css">
+  <link rel="stylesheet" href="css/comemos-distinto.css">
+  <link rel="stylesheet" href="css/beneficios.css">
+  <link rel="stylesheet" href="css/antes-despues.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== NAVEGACIÓN ========== -->
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login">Iniciar sesión</a>
+        <a href="registro.html" class="nav-signup">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow anim-entrada">Suscripción de comida fresca</div>
+
+        <h1 class="hero-title anim-entrada d1">
+          Tus gustos <span class="hero-plus">+</span> tus
+          <span class="hero-tomato">restricciones</span> =
+          <span class="hero-forest">tu plato</span>
+        </h1>
+
+        <p class="hero-sub anim-entrada d2">
+          AlgoritmoEat arma tu menú semanal según lo que sí puedes comer, lo que quieres comer y lo que nunca volverías a probar.
+        </p>
+
+        <div class="hero-cta anim-entrada d3">
+          <a href="registro.html" class="boton boton-solido">Crear mi perfil</a>
+          <a href="#como-funciona" class="boton boton-borde">Cómo funciona</a>
+        </div>
+
+        <p class="hero-microfrase anim-entrada d3">
+          Sin dietas genéricas · Cancela cuando quieras · Menú adaptado cada semana
+        </p>
+
+        <div class="hero-datos anim-entrada d4">
+          <div>
+            <div class="hero-dato-numero">3</div>
+            <div class="hero-dato-texto">filtros de seguridad</div>
+          </div>
+          <div>
+            <div class="hero-dato-numero">4</div>
+            <div class="hero-dato-texto">ritmos de suscripción</div>
+          </div>
+          <div>
+            <div class="hero-dato-numero">100%</div>
+            <div class="hero-dato-texto">ingredientes frescos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen con formas decorativas animadas -->
+      <div class="hero-visual anim-entrada d2" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <div class="hero-anillo"></div>
+        <img src="img/img3.webp" alt="" class="hero-img" width="800" height="680">
+
+        <div class="hero-tag hero-tag-1">
+          <span class="hero-tag-icono">🛡️</span>
+          <span><strong>Sin maní</strong><small>alergia respetada</small></span>
+        </div>
+        <div class="hero-tag hero-tag-2">
+          <span class="hero-tag-icono">⭐</span>
+          <span><strong>98% match</strong><small>con tus gustos</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CÓMO FUNCIONA ========== -->
+    <section class="pasos-section" id="como-funciona">
+      <div class="pasos-section-inner">
+        <div class="pasos-eyebrow">El algoritmo</div>
+        <h2>Cómo funciona</h2>
+
+        <div class="pasos-grid">
+          <article class="paso reveal">
+            <div class="paso-img"><img src="img/img4.webp" alt="Plato de pollo con ensalada" loading="lazy"></div>
+            <div class="paso-texto">
+              <div class="paso-numero">01</div>
+              <h3>Filtro duro</h3>
+              <p>Alergias y restricciones médicas. Nunca se cruzan, sin excepciones.</p>
+            </div>
+          </article>
+
+          <article class="paso reveal">
+            <div class="paso-img"><img src="img/img2.webp" alt="Variedad de platos saludables" loading="lazy"></div>
+            <div class="paso-texto">
+              <div class="paso-numero">02</div>
+              <h3>Filtro de preferencia</h3>
+              <p>Tu alimentación elegida: vegetariana, vegana, keto, baja en carbohidratos o simplemente tu forma de comer.</p>
+            </div>
+          </article>
+
+          <article class="paso reveal">
+            <div class="paso-img"><img src="img/img1.webp" alt="Selección de bowls y desayunos" loading="lazy"></div>
+            <div class="paso-texto">
+              <div class="paso-numero">03</div>
+              <h3>Aprendizaje de gusto</h3>
+              <p>Cada plato que calificas ayuda a AlgoritmoEat a entender mejor lo que realmente disfrutas.</p>
+            </div>
+          </article>
+
+          <article class="paso reveal">
+            <div class="paso-img"><img src="img/img3.webp" alt="Plato de salmón preparado" loading="lazy"></div>
+            <div class="paso-texto">
+              <div class="paso-numero">04</div>
+              <h3>Tu semana</h3>
+              <p>Con todo lo que aprendimos de ti, AlgoritmoEat construye una semana de comidas pensada para ti.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MENÚ SEMANAL (pestañas con js/inicio.js) ========== -->
+    <section class="menu-semana">
+      <div class="menu-semana-inner reveal">
+        <h2>Tu semana, resuelta.</h2>
+        <p class="menu-semana-sub">
+          No recibes una lista genérica de recetas. Recibes una semana pensada alrededor de ti.
+        </p>
+
+        <div class="menu-tabs" role="tablist" aria-label="Días de la semana">
+          <button class="menu-tab" role="tab" aria-selected="true">Lunes</button>
+          <button class="menu-tab" role="tab" aria-selected="false">Martes</button>
+          <button class="menu-tab" role="tab" aria-selected="false">Miércoles</button>
+          <a href="mi-semana.html" class="menu-tab-mas">+ 4 días más →</a>
+        </div>
+
+        <!-- js/inicio.js llena este contenedor -->
+        <div class="menu-comidas" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== VIDEO ========== -->
+    <section class="video-section">
+      <div class="video-inner">
+        <div class="reveal">
+          <div class="eyebrow">Así llega a tu mesa</div>
+          <h2>Comida real, preparada esta semana.</h2>
+          <p>Cocinamos con ingredientes frescos y porciones calculadas para tu perfil. Mira algunos de los platos que salen de nuestra cocina.</p>
+          <ul class="video-lista">
+            <li>Preparado el mismo día de la entrega</li>
+            <li>Empaque que conserva la temperatura</li>
+            <li>Etiqueta con ingredientes y alérgenos</li>
+          </ul>
+        </div>
+
+        <div class="video-marco reveal">
+          <span class="video-badge">COCINA ALGORITMOEAT</span>
+          <video controls muted loop playsinline preload="metadata" poster="img/video-poster.jpg">
+            <source src="video/algoritmoeat-promo.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NO TODOS COMEMOS IGUAL ========== -->
+    <section class="comemos-distinto">
+      <div class="comemos-inner">
+        <h2 class="reveal">Tu comida debe adaptarse a ti. No al revés.</h2>
+
+        <div class="comemos-grid">
+          <article class="comemos-bloque bloque-no-puedo reveal">
+            <div class="comemos-foto"><img src="img/img5.jpg" alt="Bowl de quinoa con vegetales asados" loading="lazy"></div>
+            <div class="comemos-texto">
+              <div class="comemos-etiqueta">NO PUEDO COMER</div>
+              <h3>Lo que tu cuerpo no tolera.</h3>
+              <p>Alergias, intolerancias y restricciones que debemos respetar siempre.</p>
+              <div class="comemos-chips">
+                <span class="chip">🥜 Maní</span><span class="chip">🦐 Mariscos</span><span class="chip">🥛 Lactosa</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="comemos-bloque bloque-no-quiero invertido reveal">
+            <div class="comemos-foto"><img src="img/img8.jpg" alt="Pasta con pollo y tomates secos" loading="lazy"></div>
+            <div class="comemos-texto">
+              <div class="comemos-etiqueta">NO QUIERO COMER</div>
+              <h3>Lo que simplemente no te gusta.</h3>
+              <p>Ingredientes y platos que simplemente no disfrutas.</p>
+              <div class="comemos-chips">
+                <span class="chip">🧅 Cebolla cruda</span><span class="chip">🍄 Champiñones</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="comemos-bloque bloque-quiero-mas reveal">
+            <div class="comemos-foto"><img src="img/img10.jpg" alt="Mesa con platos caseros recién preparados" loading="lazy"></div>
+            <div class="comemos-texto">
+              <div class="comemos-etiqueta">QUIERO COMER MÁS</div>
+              <h3>Lo que te hace feliz.</h3>
+              <p>Tus sabores, ingredientes y platos favoritos.</p>
+              <div class="comemos-chips">
+                <span class="chip">🐟 Salmón</span><span class="chip">🥑 Aguacate</span><span class="chip">🍝 Pasta</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BENEFICIOS ========== -->
+    <section class="beneficios">
+      <div class="beneficios-inner">
+        <h2 class="reveal">Todo lo que necesitas para tu semana.</h2>
+
+        <div class="beneficios-grid">
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">🍽️</div>
+            <h3>Menú personalizado</h3>
+            <p>Desayunos, almuerzos y cenas seleccionados según tu perfil.</p>
+          </article>
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">🛒</div>
+            <h3>Lista de compras</h3>
+            <p>Tus ingredientes organizados para comprar sin tener que planificar desde cero.</p>
+          </article>
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">⚖️</div>
+            <h3>Porciones calculadas</h3>
+            <p>Cantidades organizadas según las necesidades de tu perfil.</p>
+          </article>
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">🔄</div>
+            <h3>Sustituciones</h3>
+            <p>¿Algo no te provoca esta semana? Cámbialo por otra opción compatible.</p>
+          </article>
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">⭐</div>
+            <h3>Favoritos</h3>
+            <p>Guarda los platos que quieres volver a encontrar.</p>
+          </article>
+          <article class="beneficio reveal">
+            <div class="beneficio-icono" aria-hidden="true">📈</div>
+            <h3>Aprendizaje continuo</h3>
+            <p>Tus calificaciones ayudan a mejorar las próximas recomendaciones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ANTES / DESPUÉS ========== -->
+    <section class="antes-despues">
+      <div class="antes-despues-inner">
+        <h2 class="reveal">Comer bien no debería empezar con "¿qué cocino hoy?"</h2>
+
+        <div class="ad-grid reveal">
+          <div class="ad-col ad-antes">
+            <div class="ad-label">Antes</div>
+            <ul>
+              <li>¿Qué cocino hoy?</li>
+              <li>Comprar ingredientes sin planificación.</li>
+              <li>Repetir siempre las mismas comidas.</li>
+              <li>Guardar cientos de recetas que nunca preparas.</li>
+              <li>Improvisar cuando ya tienes hambre.</li>
+            </ul>
+          </div>
+
+          <div class="ad-flecha" aria-hidden="true">→</div>
+
+          <div class="ad-col ad-despues">
+            <div class="ad-label">Después de AlgoritmoEat</div>
+            <ul>
+              <li>Abres tu semana.</li>
+              <li>Sabes qué vas a comer.</li>
+              <li>Sabes qué necesitas comprar.</li>
+              <li>Descubres platos nuevos.</li>
+              <li>Y cada semana se parece más a ti.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cta-final reveal">
+      <h2>¿Listo para comer distinto?</h2>
+      <p>Crea tu perfil en menos de 2 minutos y arma tu primera semana.</p>
+      <div class="cta-final-btn">
+        <a href="registro.html" class="boton boton-solido">Crear mi perfil</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-brand">
+          <img src="img/logo_page.png" alt="" width="40" height="40">
+          algoritmoeat
+        </a>
+        <p class="footer-lema">Comida fresca, calculada para ti.</p>
+      </div>
+      <div>
+        <h5>Producto</h5>
+        <ul>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="mi-semana.html">Mi semana</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Compañía</h5>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="registro.html">Crear cuenta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:hola@algoritmoeat.co">hola@algoritmoeat.co</a></li>
+          <li>Bogotá, Colombia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span data-anio>2026</span> algoritmoeat — comida fresca, calculada para ti</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

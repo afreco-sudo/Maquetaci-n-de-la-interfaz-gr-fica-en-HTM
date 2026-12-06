@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conoce AlgoritmoEat: comida fresca con un algoritmo que aprende de ti.">
+  <meta name="theme-color" content="#1F3D2E">
+  <title>Nosotros | AlgoritmoEat</title>
+  <link rel="icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/boton.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="img/logo_page.png" alt="" class="nav-logo-img" width="38" height="38">
+      <span class="nav-logo">algoritmo<span>eat</span></span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span></button>
+
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="nosotros.html" aria-current="page">Nosotros</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login">Iniciar sesión</a>
+        <a href="registro.html" class="nav-signup">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="about-hero">
+      <div class="eyebrow anim-entrada">Nuestra historia</div>
+      <h1 class="anim-entrada d1">Sobre AlgoritmoEat</h1>
+      <p class="anim-entrada d2">
+        Nacimos de una idea simple: comer bien no debería significar renunciar a lo que te gusta,
+        ni arriesgarte con lo que no puedes comer. Combinamos comida fresca con un algoritmo que
+        aprende de ti, para que cada plato que llegue a tu mesa tenga sentido.
+      </p>
+    </section>
+
+    <!-- Banda con foto de la cocina y datos -->
+    <section class="about-banda reveal" aria-label="AlgoritmoEat en números">
+      <img src="img/img10.jpg" alt="Mesa de cocina con varios platos caseros recién preparados" loading="lazy">
+      <div class="about-datos">
+        <div><strong>+40</strong><span>recetas que rotan cada mes</span></div>
+        <div><strong>0</strong><span>cruces con tus alergias</span></div>
+        <div><strong>24 h</strong><span>de la cocina a tu puerta</span></div>
+      </div>
+    </section>
+
+    <section class="about-valores-wrap">
+      <h2 class="reveal">Lo que nos mueve</h2>
+      <div class="about-valores">
+        <article class="valor-card reveal">
+          <div class="valor-icono" aria-hidden="true">🛡️</div>
+          <h3>Seguridad primero</h3>
+          <p>Tus alergias y restricciones se respetan siempre, sin excepciones ni errores.</p>
+        </article>
+        <article class="valor-card reveal">
+          <div class="valor-icono" aria-hidden="true">🥬</div>
+          <h3>Comida real</h3>
+          <p>Ingredientes frescos, preparados con cuidado — no procesados de fábrica.</p>
+        </article>
+        <article class="valor-card reveal">
+          <div class="valor-icono" aria-hidden="true">⏱️</div>
+          <h3>A tu ritmo</h3>
+          <p>Diario, semanal, quincenal o mensual — tú decides cómo comer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-proceso">
+      <h2 class="reveal">De tu perfil a tu mesa</h2>
+      <ol class="proceso-linea">
+        <li class="reveal"><h3>Creas tu perfil</h3><p>Nos cuentas qué no puedes, qué no quieres y qué te encanta.</p></li>
+        <li class="reveal"><h3>El algoritmo filtra</h3><p>Descarta lo prohibido y prioriza tus favoritos.</p></li>
+        <li class="reveal"><h3>Cocinamos</h3><p>Preparamos tu menú con ingredientes frescos.</p></li>
+        <li class="reveal"><h3>Recibes y calificas</h3><p>Tu calificación mejora la próxima semana.</p></li>
+      </ol>
+    </section>
+
+    <section class="cta-final reveal">
+      <h2>Haz parte de AlgoritmoEat</h2>
+      <p>Tu primera semana se arma en menos de 2 minutos.</p>
+      <div class="cta-final-btn">
+        <a href="registro.html" class="boton boton-solido">Crear mi perfil</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="footer-brand">
+          <img src="img/logo_page.png" alt="" width="40" height="40">
+          algoritmoeat
+        </a>
+        <p class="footer-lema">Comida fresca, calculada para ti.</p>
+      </div>
+      <div>
+        <h5>Producto</h5>
+        <ul>
+          <li><a href="planes.html">Planes</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="mi-semana.html">Mi semana</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Compañía</h5>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="registro.html">Crear cuenta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:hola@algoritmoeat.co">hola@algoritmoeat.co</a></li>
+          <li>Bogotá, Colombia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span data-anio>2026</span> algoritmoeat — comida fresca, calculada para ti</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

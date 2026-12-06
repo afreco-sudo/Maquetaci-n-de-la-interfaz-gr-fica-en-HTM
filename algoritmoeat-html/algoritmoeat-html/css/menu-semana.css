@@ -1,0 +1,116 @@
+/* css/menu-semana.css
+   Vista previa del menú semanal con pestañas (sección de index.html).
+   Solo se muestra un día a la vez; js/inicio.js cambia el día. */
+
+.menu-semana {
+  padding: 90px 40px;
+  background: var(--cream);
+}
+
+.menu-semana-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.menu-semana-inner h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  margin: 0 0 12px;
+}
+
+.menu-semana-sub {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0 0 36px;
+}
+
+/* Fila de pestañas de días */
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.menu-tab {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.menu-tab:hover {
+  border-color: var(--forest);
+}
+
+.menu-tab[aria-selected="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+}
+
+.menu-tab-mas {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 6px;
+  text-decoration: none;
+}
+
+.menu-tab-mas:hover {
+  color: var(--tomato);
+}
+
+/* Las 3 comidas del día activo */
+.menu-comidas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: left;
+}
+
+/* Cada vez que cambia el día, las tarjetas vuelven a entrar */
+.menu-comidas.cambiando .menu-comida {
+  animation: aparecer-subiendo 0.4s ease-out both;
+}
+.menu-comidas.cambiando .menu-comida:nth-child(2) { animation-delay: 0.06s; }
+.menu-comidas.cambiando .menu-comida:nth-child(3) { animation-delay: 0.12s; }
+
+.menu-comida {
+  background: white;
+  border-radius: var(--radius-m);
+  padding: 20px;
+  border-left: 4px solid var(--amber);
+}
+
+.menu-momento {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--tomato);
+  margin-bottom: 8px;
+}
+
+.menu-plato {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu-kcal {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .menu-semana {
+    padding: 70px 20px;
+  }
+  .menu-comidas {
+    grid-template-columns: 1fr;
+  }
+}

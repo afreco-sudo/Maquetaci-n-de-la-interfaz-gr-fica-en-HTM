@@ -1,0 +1,448 @@
+/* css/mi-semana.css
+   Panel "Mi semana" (mi-semana.html): resumen, menú de 7 días con
+   pestañas y lista de compras.
+   Escritorio: menú a la izquierda y lista de compras fija a la derecha.
+   Tablet y celular: todo en una columna; las pestañas de días se
+   deslizan de lado. */
+
+.restricciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.restriccion {
+  background: #FBE3DE;
+  color: #A23A28;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+
+.restricciones a {
+  font-size: 13px;
+  color: var(--tomato);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ---------- Tarjetas de resumen ---------- */
+.resumen {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.resumen-card {
+  background: #fff;
+  border-radius: var(--radius-m);
+  padding: 18px 20px;
+}
+
+.resumen-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.resumen-card strong {
+  font-family: var(--font-title);
+  font-size: 20px;
+}
+
+/* La tarjeta de entrega es la destacada */
+.resumen-card.entrega {
+  background: var(--forest);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.resumen-card.entrega small {
+  color: var(--amber);
+}
+
+.resumen-card.entrega::after {
+  content: "🚲";
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  font-size: 30px;
+  animation: pedalear 2.4s ease-in-out infinite;
+}
+
+@keyframes pedalear {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-10px); }
+}
+
+/* ---------- Distribución principal ---------- */
+.semana-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Pestañas de días ---------- */
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dia-tab {
+  border: 1.5px solid transparent;
+  background: #fff;
+  border-radius: var(--radius-m);
+  padding: 10px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.dia-tab:hover {
+  border-color: var(--forest);
+}
+
+.dia-tab small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dia-tab strong {
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.dia-tab[aria-selected="true"] {
+  background: var(--forest);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.dia-tab[aria-selected="true"] small {
+  color: var(--amber);
+}
+
+/* ---------- Comidas del día ---------- */
+.dia-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.dia-titulo h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.dia-titulo span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.comidas {
+  display: grid;
+  gap: 14px;
+}
+
+.comida {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-l);
+  padding: 12px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: aparecer-subiendo 0.45s ease-out both;
+}
+
+.comida:nth-child(2) { animation-delay: 0.07s; }
+.comida:nth-child(3) { animation-delay: 0.14s; }
+
+.comida:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-card);
+}
+
+.comida-foto {
+  width: 130px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--cream-2);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+}
+
+.comida-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Las imágenes con fondo transparente se ven completas */
+.comida-foto img.transparente {
+  object-fit: contain;
+  padding: 4px;
+}
+
+.comida:hover .comida-foto img {
+  transform: scale(1.08);
+}
+
+.comida-momento {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--tomato);
+}
+
+.comida h3 {
+  font-size: 17px;
+  margin: 4px 0 6px;
+}
+
+.comida-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.comida-ir {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  margin-right: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.comida:hover .comida-ir {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.cambiado {
+  font-size: 11px;
+  background: #E2EFD9;
+  color: var(--forest);
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+/* ---------- Lista de compras ---------- */
+.compras {
+  position: sticky;
+  top: 90px;
+}
+
+.compras-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.personas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.personas button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+
+.personas output {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.barra {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--cream);
+  overflow: hidden;
+  margin: 14px 0 6px;
+}
+
+.barra div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--leaf), #9CC56F);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+}
+
+.barra-texto {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.compras-lista {
+  max-height: 460px;
+  overflow-y: auto;
+  margin: 14px -6px 16px 0;
+  padding-right: 6px;
+}
+
+.compras-cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tomato);
+  margin: 16px 0 6px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f2f0ea;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.item input {
+  accent-color: var(--leaf);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.item-nombre {
+  flex: 1;
+  position: relative;
+  transition: color 0.2s;
+}
+
+/* Línea que tacha el ingrediente al marcarlo */
+.item-nombre::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.5px;
+  width: 100%;
+  background: var(--muted);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.item input:checked ~ .item-nombre {
+  color: #aaa;
+}
+
+.item input:checked ~ .item-nombre::after {
+  transform: scaleX(1);
+}
+
+.item-cantidad {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.compras-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  /* minmax(0, 1fr) evita que las pestañas deslizables ensanchen la página */
+  .semana-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compras {
+    position: static;
+  }
+  .compras-lista {
+    max-height: none;
+  }
+  .resumen {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .dias {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 2px 8px;
+  }
+  .dia-tab {
+    flex: 0 0 62px;
+    scroll-snap-align: start;
+  }
+  .comida {
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+  }
+  .comida-foto {
+    width: 92px;
+    font-size: 34px;
+  }
+  .comida-ir {
+    display: none;
+  }
+  .comida h3 {
+    font-size: 15px;
+  }
+  .resumen {
+    gap: 10px;
+  }
+  .resumen-card {
+    padding: 14px;
+  }
+  .resumen-card strong {
+    font-size: 16px;
+  }
+  .resumen-card.entrega,
+  .resumen-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Al imprimir la lista de compras solo sale la lista */
+@media print {
+  .nav, .app-encabezado, .resumen, .menu-dias, .compras-acciones, .personas, .footer {
+    display: none !important;
+  }
+  body.app { background: #fff; }
+  .semana-grid { display: block; }
+  .compras-lista { max-height: none; overflow: visible; }
+}
